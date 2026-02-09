@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Chocolate Day ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #4b1c1c, #8b3a3a);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+        color: #fff;
+        text-align: center;
+    }
+
+    .card {
+        background: rgba(0,0,0,0.4);
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 0 30px rgba(255, 182, 193, 0.6);
+        max-width: 350px;
+        animation: zoomIn 1.5s ease;
+    }
+
+    h1 {
+        font-size: 2.2em;
+        margin-bottom: 10px;
+        color: #ffb6c1;
+    }
+
+    p {
+        font-size: 1.1em;
+        line-height: 1.6;
+    }
+
+    .choco {
+        font-size: 60px;
+        margin: 15px 0;
+        animation: bounce 2s infinite;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 30px;
+        font-size: 1em;
+        background: #ff6f91;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ff3f6c;
+        transform: scale(1.05);
+    }
+
+    .heart {
+        position: absolute;
+        bottom: -20px;
+        font-size: 20px;
+        color: #ff6f91;
+        animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-110vh); opacity: 0; }
+    }
+
+    @keyframes zoomIn {
+        from { transform: scale(0); }
+        to { transform: scale(1); }
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Happy Chocolate Day ❤️</h1>
+    <div class="choco"></div>
+    <p>
+        Just like chocolate,<br>
+        you make my life sweet, warm, and beautiful <br><br>
+        Today is Chocolate Day,<br>
+        but **you are my everyday sweetness** 
+    </p>
+    <button onclick="alert('I love you ❤️ Forever & Always ')">
+        Click for a Surprise 
+    </button>
+</div>
+
+<script>
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }
+
+    setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
